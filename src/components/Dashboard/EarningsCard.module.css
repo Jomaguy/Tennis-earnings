@@ -1,0 +1,170 @@
+.earningsCard {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0066CC 100%);
+  color: white;
+  border: none;
+  box-shadow: 0 8px 25px rgba(0, 122, 255, 0.25);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.periodSelector {
+  display: flex;
+  gap: var(--spacing-xs);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xs);
+  backdrop-filter: blur(10px);
+}
+
+.periodButton {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: var(--transition-base);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.periodButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.periodButton.active {
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  font-weight: var(--font-weight-semibold);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.earningsDisplay {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.amount {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-sm);
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  font-size: var(--font-size-base);
+  opacity: 0.9;
+  font-weight: var(--font-weight-medium);
+}
+
+.summary {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: var(--spacing-md);
+}
+
+.statItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.statLabel {
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+  font-weight: var(--font-weight-medium);
+}
+
+.statValue {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+}
+
+/* Weekly Breakdown Styles */
+.weeklyBreakdown {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.breakdownTitle {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--spacing-sm) 0;
+  opacity: 0.95;
+}
+
+.weekList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.weekItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-xs) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.weekItem:last-child {
+  border-bottom: none;
+}
+
+.weekInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.weekLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  opacity: 0.95;
+}
+
+.weekDetails {
+  font-size: var(--font-size-xs);
+  opacity: 0.8;
+}
+
+.weekEarnings {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-md);
+    align-items: stretch;
+  }
+  
+  .periodSelector {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .periodButton {
+    font-size: var(--font-size-xs);
+  }
+  
+  .amount {
+    font-size: var(--font-size-2xl);
+  }
+} 

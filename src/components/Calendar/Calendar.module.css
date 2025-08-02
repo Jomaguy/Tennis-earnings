@@ -1,0 +1,111 @@
+.calendar {
+  width: 100%;
+}
+
+.calendarCard {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background-color: var(--color-background);
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+}
+
+.controls {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background-color: var(--color-surface);
+}
+
+.monthTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+  text-align: center;
+  flex: 1;
+  color: var(--color-text-primary);
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: var(--color-border);
+  flex-shrink: 0;
+}
+
+.weekDay {
+  background-color: var(--color-surface);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  text-align: center;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  border-right: 1px solid var(--color-border);
+}
+
+.weekDay:last-child {
+  border-right: none;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: var(--color-border);
+  min-height: 600px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: stretch;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .header h2 {
+    font-size: var(--font-size-lg);
+  }
+  
+  .navigation {
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+  
+  .monthTitle {
+    font-size: var(--font-size-base);
+  }
+  
+  .weekDay {
+    padding: var(--spacing-xs);
+    font-size: 10px;
+  }
+
+  .days {
+    min-height: 400px;
+  }
+} 

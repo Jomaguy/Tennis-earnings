@@ -1,0 +1,252 @@
+.breakdownContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.breakdownCard {
+  border: 1px solid var(--color-border);
+  transition: var(--transition-base);
+}
+
+.breakdownCard:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--spacing-md);
+  transition: var(--transition-base);
+}
+
+.sectionHeader:hover {
+  background-color: var(--color-surface);
+  margin: calc(-1 * var(--spacing-sm)) calc(-1 * var(--spacing-md)) var(--spacing-md) calc(-1 * var(--spacing-md));
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
+.headerContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.sectionSummary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.lessonCount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.summaryDifference {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.expandButton {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: var(--transition-base);
+}
+
+.expandButton:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.lessonList {
+  margin-top: var(--spacing-md);
+}
+
+.lessonHeader {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr 1fr 1fr 1fr 1fr;
+  gap: var(--spacing-md);
+  padding: 0.75rem 0;
+  border-bottom: 2px solid var(--color-border);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.headerCol {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.lessonRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.8fr 1fr 1fr 1fr 1fr;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) 0;
+  border-bottom: 1px solid var(--color-border);
+  transition: var(--transition-base);
+}
+
+.lessonRow:hover {
+  background-color: var(--color-surface);
+  margin: 0 calc(-1 * var(--spacing-md));
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+
+.lessonRow:last-child {
+  border-bottom: none;
+}
+
+.lessonCol {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.lessonCol svg {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.differenceCol {
+  justify-content: flex-end;
+}
+
+.totalDifferenceCol {
+  justify-content: flex-end;
+  font-weight: var(--font-weight-semibold);
+}
+
+.differenceValue {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: var(--font-weight-semibold);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+.positive {
+  color: var(--color-success);
+  background-color: rgba(52, 199, 89, 0.1);
+}
+
+.negative {
+  color: var(--color-error);
+  background-color: rgba(255, 59, 48, 0.1);
+}
+
+.clinicIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.clinicText {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+}
+
+.noDifference {
+  font-style: italic;
+  color: var(--color-text-tertiary);
+}
+
+.noLessons {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.instructorBadge {
+  font-size: var(--font-size-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-left: var(--spacing-sm);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .breakdownContainer {
+    gap: var(--spacing-md);
+  }
+  
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .sectionSummary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+  
+  .lessonHeader,
+  .lessonRow {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+  
+  .lessonCol {
+    justify-content: space-between;
+    padding: var(--spacing-xs) 0;
+  }
+  
+  .lessonCol::before {
+    content: attr(data-label);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .headerCol {
+    display: none;
+  }
+  
+  .differenceCol,
+  .totalDifferenceCol {
+    justify-content: space-between;
+  }
+}
