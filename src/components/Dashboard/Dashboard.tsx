@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Card } from '../UI/Card';
 import { EarningsCard } from './EarningsCard';
 import { SalaryBreakdownAnalysis } from './SalaryBreakdownAnalysis';
-import { formatCurrency, calculateSalaryComparison, getEnhancedClientBreakdown, filterLessonsByPeriod, calculateTotalEarnings, getClinicBreakdown, getManualEarningsBreakdown } from '../../utils/earningsCalculator';
+import { RichardRateComparison } from './RichardRateComparison';
+import { formatCurrency, calculateSalaryComparison, getEnhancedClientBreakdown, filterLessonsByPeriod, calculateTotalEarnings, getClinicBreakdown, getManualEarningsBreakdown, calculateRichardRateComparison } from '../../utils/earningsCalculator';
 import { formatDate } from '../../utils/dateUtils';
 import { Users, PieChart, User, GraduationCap, Calendar, Clock, FileText } from 'lucide-react';
 import type { Statistics, Lesson, Client, PeriodFilter } from '../../types';
@@ -30,6 +31,7 @@ export function Dashboard({ statistics, lessons, clients }: DashboardProps) {
   // Get enhanced breakdowns (use filtered lessons to match main total)
   const completeClientBreakdown = getEnhancedClientBreakdown(filteredLessons, clients);
   const salaryComparison = calculateSalaryComparison(lessons, clients);
+  const richardRateComparison = calculateRichardRateComparison(lessons, clients);
   const myPrivateClients = completeClientBreakdown.filter(client => client.isMyClient);
   const richardsClients = completeClientBreakdown.filter(client => !client.isMyClient);
   const clinicBreakdown = getClinicBreakdown(filteredLessons, clients);
@@ -66,6 +68,9 @@ export function Dashboard({ statistics, lessons, clients }: DashboardProps) {
 
       {/* Detailed Salary Breakdown Analysis */}
       <SalaryBreakdownAnalysis salaryComparison={salaryComparison} />
+
+      {/* Richard Rate Comparison */}
+      <RichardRateComparison comparison={richardRateComparison} />
 
       {/* Enhanced Client Breakdown */}
       <div className={styles.clientSections}>

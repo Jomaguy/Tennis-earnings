@@ -147,7 +147,7 @@ export const calculateSalaryComparison = (lessons: Lesson[], clients: Client[] =
     
     if (hasManualEarnings) {
       // For manual earnings, show current earnings but no meaningful alternative
-      const currentEarnings = lesson.actualEarnings;
+      const currentEarnings = lesson.actualEarnings || 0;
       
       if (lesson.instructor === 'richard') {
         fullPatternLessons.push({
@@ -329,7 +329,7 @@ export const getClinicBreakdown = (lessons: Lesson[], clients: Client[]) => {
   );
 
   return clinicLessons.map(lesson => {
-    const client = lesson.clientId ? clients.find(c => c.id === lesson.clientId) : null;
+    const client = lesson.clientId ? clients.find(c => c.id === lesson.clientId) : undefined;
     const breakdown = calculateEarningsBreakdown(lesson, client);
     
     return {
@@ -653,7 +653,7 @@ export const calculatePotentialEarnings = (lessons: Lesson[], clients: Client[] 
 /**
  * Get manual earnings breakdown (lessons without client profiles)
  */
-export const getManualEarningsBreakdown = (lessons: Lesson[], clients: Client[]): ManualEarningsBreakdown[] => {
+export const getManualEarningsBreakdown = (lessons: Lesson[], _clients: Client[]): ManualEarningsBreakdown[] => {
   const manualLessons = lessons.filter(lesson => 
     lesson.status === 'completed' && 
     !lesson.clientId && 
@@ -676,4 +676,73 @@ export const getManualEarningsBreakdown = (lessons: Lesson[], clients: Client[])
       lessonType: lesson.lessonType || 'Private'
     };
   }).sort((a, b) => b.date.getTime() - a.date.getTime()); // Sort by date (newest first)
+};
+
+/**
+ * Calculate Richard's rate comparison analysis (60 vs 80)
+ */
+export const calculateRichardRateComparison = (lessons: Lesson[], clients: Client[] = []) => {
+  const richardLessons = lessons.filter(lesson => 
+    lesson.status === 'completed' && lesson.instructor === 'richard'
+  );
+
+  let current80Rate = {
+    totalEarnings: 0,
+    totalHours: 0,
+    lessonCount: 0,
+    lessons: [] as Array<{
+      lesson: Lesson;
+      client: Client | null;
+      currentEarnings: number;
+      alternativeEarnings: number;
+      difference: number;
+      clientPaid: number;
+    }>
+  };
+
+  let alternative60Rate = {
+    totalEarnings: 0,
+    totalHours: 0,
+    lessonCount: 0
+  };
+
+  richardLessons.forEach(lesson => {
+    const client = clients.find(c => c.id === lesson.clientId);
+    const hours = lesson.duration / 60;
+    const hourlyRate = client?.hourlyRate || lesson.rate;
+    const totalPaid = lesson.rateType === 'flat' ? lesson.rate : hourlyRate * hours;
+
+    // Current deal (80/hour)
+    const currentEarnings = 80 * hours;
+    
+    // Alternative deal (60/hour)
+    const alternativeEarnings = 60 * hours;
+    
+    const difference = alternativeEarnings - currentEarnings; // negative value
+
+    current80Rate.totalEarnings += currentEarnings;
+    current80Rate.totalHours += hours;
+    current80Rate.lessonCount += 1;
+    current80Rate.lessons.push({
+      lesson,
+      client: client || null,
+      currentEarnings,
+      alternativeEarnings,
+      difference,
+      clientPaid: totalPaid
+    });
+
+    alternative60Rate.totalEarnings += alternativeEarnings;
+    alternative60Rate.totalHours += hours;
+    alternative60Rate.lessonCount += 1;
+  });
+
+  const totalDifference = alternative60Rate.totalEarnings - current80Rate.totalEarnings;
+
+  return {
+    current80Rate,
+    alternative60Rate,
+    totalDifference, // Will be negative
+    hasData: richardLessons.length > 0
+  };
 }; 

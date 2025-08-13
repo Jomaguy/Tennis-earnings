@@ -172,4 +172,27 @@ export interface ClientContextType {
   getClientById: (id: string) => Client | undefined;
   activeClients: Client[];
   searchClients: (query: string) => Client[];
+}
+
+export interface RichardRateComparison {
+  current80Rate: {
+    totalEarnings: number;
+    totalHours: number;
+    lessonCount: number;
+    lessons: Array<{
+      lesson: Lesson;
+      client: Client | null;
+      currentEarnings: number;
+      alternativeEarnings: number;
+      difference: number;
+      clientPaid: number;
+    }>;
+  };
+  alternative60Rate: {
+    totalEarnings: number;
+    totalHours: number;
+    lessonCount: number;
+  };
+  totalDifference: number;
+  hasData: boolean;
 } 
